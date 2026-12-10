@@ -200,6 +200,26 @@ test('return { attributes } in a helper function outside the hooks is not report
   assert.strictEqual(scanText(src, 'plugin.js').filter((f) => f.rule === 'return-attributes-deprecated').length, 0);
 });
 
+test('load and transform check named return helpers one level deep', () => {
+  const source = [
+    "import { x } from 'rollup';",
+    'function finish(code, ast) { return { code, ast }; }',
+    'function deeper(attributes) { return { id: "x", attributes }; }',
+    'function wrapper() { return deeper({}); }',
+    'function unused(attributes) { return { id: "y", attributes }; }',
+    'export default () => ({',
+    '  load: (id) => { return decorate(id, {}); },',
+    '  transform(code) { log("unused()"); wrapper(); return finish(code, {}); },',
+    '});',
+    'function decorate(id, attributes) { return { id, attributes }; }',
+  ].join('\n');
+  const findings = scanText(source, 'plugin.js').filter((item) => item.rule.startsWith('return-'));
+  assert.deepEqual(findings.map(({ rule, line }) => [rule, line]), [
+    ['return-ast', 2],
+    ['return-attributes-deprecated', 10],
+  ]);
+});
+
 test('cache-json ignores a plugin\'s own cache object (paraglide-js false positive)', () => {
   const own = "export function plugin() { return { name: 'x', async buildEnd() { const cache = { a: 1 }; await fsp.writeFile(p, JSON.stringify(cache)); } }; }";
   assert.deepEqual(scanText(own, 'index.js').filter((f) => f.rule === 'cache-json'), []);

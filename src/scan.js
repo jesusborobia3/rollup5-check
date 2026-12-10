@@ -86,6 +86,39 @@ function enclosingHook(defs, offset) {
   return found;
 }
 
+// Track one direct call from a hook to a uniquely named, file-scope function.
+// Mask quoted text before finding calls or matching braces so strings cannot create a call.
+function hookHelperBodies(clean) {
+  const source = clean.replace(/"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`/g,
+    (quoted) => quoted.replace(/[^\n]/g, ' '));
+  const bodies = new Map();
+  const braces = [];
+  for (let i = 0; i < source.length; i++) {
+    if (source[i] === '{') braces.push(i);
+    else if (source[i] === '}' && braces.length) bodies.set(braces.pop(), { end: i, depth: braces.length });
+  }
+
+  const helpers = new Map();
+  for (const match of source.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^()]*\)\s*\{/g)) {
+    const at = match.index + match[0].length - 1;
+    const body = bodies.get(at);
+    if (body?.depth !== 0) continue;
+    helpers.set(match[1], helpers.has(match[1]) ? null : { at, end: body.end, hooks: new Set() });
+  }
+
+  const hookBody = /(?<![.\w$])(load|transform)\s*(?:\([^()]*\)\s*|:\s*(?:async\s+)?(?:function\s*(?:[A-Za-z_$][\w$]*\s*)?\([^()]*\)\s*|(?:\([^()]*\)|[A-Za-z_$][\w$]*)\s*=>\s*))\{/g;
+  for (const match of source.matchAll(hookBody)) {
+    const at = match.index + match[0].length - 1;
+    const end = bodies.get(at)?.end;
+    if (end === undefined) continue;
+    const block = source.slice(at + 1, end);
+    for (const call of block.matchAll(/(?<![.\w$])([A-Za-z_$][\w$]*)\s*\(/g)) {
+      helpers.get(call[1])?.hooks.add(match[1]);
+    }
+  }
+  return [...helpers.values()].filter((helper) => helper?.hooks.size);
+}
+
 const IGNORE_LINE = /rollup5-check-ignore(?:\s+([\w-]+(?:\s*,\s*[\w-]+)*))?/;
 
 function ignored(lines, line, ruleId) {
@@ -114,6 +147,7 @@ function scanText(text, file) {
   const lines = text.split('\n');
   const findings = [];
   let defs = null;
+  let helpers = null;
   for (const rule of rules) {
     if (!scopes.has(rule.scope)) continue;
     if (rule.when && !rule.when.test(clean)) continue;
@@ -127,7 +161,11 @@ function scanText(text, file) {
       if (rule.inHooks) {
         if (!defs) defs = hookDefs(clean);
         const hook = enclosingHook(defs, offset);
-        if (!rule.inHooks.includes(hook)) continue;
+        if (!rule.inHooks.includes(hook)) {
+          if (!helpers) helpers = hookHelperBodies(clean);
+          if (!helpers.some((helper) => offset > helper.at && offset < helper.end &&
+            rule.inHooks.some((name) => helper.hooks.has(name)))) continue;
+        }
       }
       findings.push({
         file,

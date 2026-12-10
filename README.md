@@ -90,7 +90,7 @@ node index/events.js old.json data/index.json   # append status changes to data/
 ## Limits
 
 - It uses regular expressions, not a parser. Matching on `id` and `.ast` can give false positives; that is why those rules are `silent` or `warning`, not `error`.
-- `return { attributes }` and `return { ast }` are only reported inside `load` and `transform` hooks, found by position in the file. A helper called from those hooks is not followed.
+- `return { attributes }` and `return { ast }` are reported inside `load` and `transform` hooks and in uniquely named, file-scope functions called directly by those hooks. The scan follows one call level within the same file.
 - The rules follow the beta. When a new beta changes the changelog, the rules are updated and the commit is noted in `src/rules.js`.
 - Vite 8 bundles with Rolldown, not Rollup, so a Vite-only plugin may not need any of this.
 
