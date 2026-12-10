@@ -1,4 +1,7 @@
 'use strict';
+const path = require('path');
+const { pathToFileURL } = require('url');
+const { version } = require('../package.json');
 const { ROLLUP_VERSION, ROLLUP_COMMIT } = require('./rules');
 
 function summary(findings) {
@@ -15,7 +18,43 @@ function escapeProp(s) {
   return escapeData(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
 }
 
-function format(findings, { format: fmt = 'text', scanned = 0 } = {}) {
+function formatSarif(findings, sourceRoot) {
+  const rules = new Map();
+  const results = findings.map((finding) => {
+    if (!rules.has(finding.rule)) {
+      rules.set(finding.rule, {
+        id: finding.rule,
+        helpUri: finding.pr || finding.url,
+      });
+    }
+    const artifactLocation = path.isAbsolute(finding.file)
+      ? { uri: pathToFileURL(finding.file).href }
+      : { uri: finding.file.split('/').map(encodeURIComponent).join('/'), uriBaseId: '%SRCROOT%' };
+    return {
+      ruleId: finding.rule,
+      level: finding.severity === 'silent' ? 'note' : finding.severity,
+      message: { text: finding.fix ? `${finding.message}\nSuggested change: ${finding.fix}` : finding.message },
+      locations: [{
+        physicalLocation: {
+          artifactLocation,
+          region: { startLine: finding.line, startColumn: finding.column },
+        },
+      }],
+    };
+  });
+  return JSON.stringify({
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [{
+      tool: { driver: { name: 'rollup5-check', version, rules: [...rules.values()] } },
+      originalUriBaseIds: { '%SRCROOT%': { uri: pathToFileURL(path.join(sourceRoot, path.sep)).href } },
+      results,
+    }],
+  }, null, 2) + '\n';
+}
+
+function format(findings, { format: fmt = 'text', scanned = 0, sourceRoot = process.cwd() } = {}) {
+  if (fmt === 'sarif') return formatSarif(findings, sourceRoot);
   const c = summary(findings);
   if (fmt === 'json') {
     return JSON.stringify({ rollup: ROLLUP_VERSION, changelog: ROLLUP_COMMIT, scanned, summary: c, findings }, null, 2) + '\n';
