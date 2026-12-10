@@ -2,6 +2,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
 const { checkPackage, admitsMajor, minVersion } = require('../src/pkg');
 
 test('admitsMajor on common peer ranges', () => {
@@ -32,9 +34,22 @@ test('old package.json: peer range, .nvmrc and CI matrix (engines of a plugin is
   assert.match(f[2].message, /Node 18, 20, 22\.12;/);
 });
 
+test('workflow Node requirements report the same finding with LF and CRLF', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r5c-matrix-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const workflow = path.join(dir, '.github', 'workflows', 'ci.yml');
+  fs.mkdirSync(path.dirname(workflow), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ devDependencies: { rollup: '^4.0.0' } }));
+  const lines = ['jobs:', '  build:', '    strategy:', '      matrix:', '        node-version: [18, 24]', ''];
+  fs.writeFileSync(workflow, lines.join('\n'));
+  const lf = checkPackage(dir);
+  fs.writeFileSync(workflow, lines.join('\r\n'));
+  assert.equal(lf.length, 1);
+  assert.equal(lf[0].line, 5);
+  assert.deepEqual(checkPackage(dir), lf);
+});
+
 test('engines.node is reported when rollup is a runtime dependency', () => {
-  const fs = require('fs');
-  const os = require('os');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'r5c-'));
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ dependencies: { rollup: '^4.0.0' }, engines: { node: '>=18' } }, null, 2));
   const f = checkPackage(dir);
