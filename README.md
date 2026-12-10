@@ -92,7 +92,7 @@ node index/events.js old.json data/index.json   # append status changes to data/
 - It uses regular expressions, not a parser. Matching on `id` and `.ast` can give false positives; that is why those rules are `silent` or `warning`, not `error`.
 - `return { attributes }` and `return { ast }` are only reported inside `load` and `transform` hooks, found by position in the file. A helper called from those hooks is not followed.
 - The rules follow the beta. When a new beta changes the changelog, the rules are updated and the commit is noted in `src/rules.js`.
-- Vite 8 bundles with Rolldown, not Rollup, so a Vite-only plugin may not need any of this.
+- Directory scans visit `vite.config.*` files with supported JavaScript or TypeScript extensions, but the filename alone does not enable the Rollup config rules. In a [Vite 7](https://v7.vite.dev/config/build-options.html#build-rollupoptions) config that uses `defineConfig` and an `output` block under `build.rollupOptions`, findings about `manualChunks` and output naming can help flag Rollup migration issues. [Vite 8 uses Rolldown](https://vite.dev/guide/migration.html), whose options and plugin behavior are outside this check's scope.
 
 ## Tests
 
