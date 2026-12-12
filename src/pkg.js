@@ -104,7 +104,7 @@ function checkBuildNode(root) {
   try { files = fs.readdirSync(wf).filter((n) => /\.ya?ml$/.test(n)); } catch { /* none */ }
   for (const n of files) {
     const text = fs.readFileSync(path.join(wf, n), 'utf8');
-    const lines = text.split('\n');
+    const lines = text.split(/\r?\n/);
     lines.forEach((l, i) => {
       const m = /^\s*-?\s*node(?:-version|_version)?\s*:\s*(.+)$/.exec(l);
       if (!m) return;
