@@ -11,7 +11,7 @@ Finds code in Rollup plugins and rollup.config files that breaks, or silently ch
 Every finding links to the Rollup PR that made the change.
 
 Options:
-  --format <text|json|github>  Output format (default: text; github = workflow annotations)
+  --format <text|json|github|sarif>  Output format (default: text)
   --fail-on <error|warning|silent|none>
                                Exit with code 1 if there is a finding at this level or above (default: error)
   --no-silent                  Hide "silent" findings (behaviour changes with no error)
@@ -41,7 +41,7 @@ function parseArgs(argv) {
     else if (a.startsWith('--')) throw new Error(`Unknown option ${a}`);
     else opts.path = a;
   }
-  if (!['text', 'json', 'github'].includes(opts.format)) throw new Error(`Unknown format ${opts.format}`);
+  if (!['text', 'json', 'github', 'sarif'].includes(opts.format)) throw new Error(`Unknown format ${opts.format}`);
   if (!['error', 'warning', 'silent', 'none'].includes(opts.failOn)) throw new Error(`Unknown --fail-on ${opts.failOn}`);
   return opts;
 }
@@ -57,7 +57,7 @@ function main(argv, out = process.stdout, err = process.stderr) {
   try { result = scanPath(root, { ignore: opts.ignore, includeTests: opts.includeTests, includeDist: opts.includeDist }); } catch (e) { err.write(`${e.message}\n`); return 2; }
   const findings = (opts.pkg ? checkPackage(root) : []).concat(result.findings);
   const shown = opts.silent ? findings : findings.filter((f) => f.severity !== 'silent');
-  out.write(format(shown, { format: opts.format, scanned: result.scanned }));
+  out.write(format(shown, { format: opts.format, scanned: result.scanned, sourceRoot: root }));
   if (opts.failOn === 'none') return 0;
   const threshold = LEVEL[opts.failOn];
   return shown.some((f) => LEVEL[f.severity] >= threshold) ? 1 : 0;

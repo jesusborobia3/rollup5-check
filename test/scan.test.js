@@ -5,10 +5,38 @@ const path = require('path');
 const { scanText, scanPath, scopesFor } = require('../src/scan');
 const { rules } = require('../src/rules');
 const { main } = require('../bin/rollup5-check');
+const { format } = require('../src/report');
 
 const FIX = path.join(__dirname, 'fixtures');
 const ids = (fs) => fs.map((f) => f.rule);
 const PLUGIN = "export default () => ({ name: 'p', resolveId() {} });\n";
+
+test('SARIF maps severities, rule links and source locations', () => {
+  const pr = 'https://github.com/rollup/rollup/pull/6266';
+  const findings = ['error', 'warning', 'silent'].map((severity, i) => ({
+    severity, rule: `rule-${i}`, pr, file: 'src/with space#1.js',
+    line: i + 1, column: 2, message: 'Example finding',
+  }));
+  const report = JSON.parse(format(findings, { format: 'sarif' }));
+  const [run] = report.runs;
+  assert.equal(report.version, '2.1.0');
+  assert.deepEqual(run.results.map((result) => result.level), ['error', 'warning', 'note']);
+  assert.ok(run.tool.driver.rules.every((rule) => rule.helpUri === pr));
+  assert.deepEqual(run.results[2].locations[0].physicalLocation, {
+    artifactLocation: { uri: 'src/with%20space%231.js', uriBaseId: '%SRCROOT%' },
+    region: { startLine: 3, startColumn: 2 },
+  });
+});
+
+test('CLI emits SARIF and respects the disabled failure threshold', () => {
+  let stdout = '';
+  const code = main([path.join(FIX, 'old-plugin'), '--format', 'sarif', '--fail-on', 'none'], {
+    write: (chunk) => { stdout += chunk; },
+  });
+  assert.equal(code, 0);
+  const [run] = JSON.parse(stdout).runs;
+  assert.ok(run.results.some((result) => result.level === 'error'));
+});
 
 test('every rule has the fields the report needs', () => {
   const seen = new Set();

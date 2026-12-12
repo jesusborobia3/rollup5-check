@@ -48,7 +48,7 @@ Findings show up as annotations on the lines of the pull request.
 ## Options
 
 ```
---format <text|json|github>   default text
+--format <text|json|github|sarif>   default text
 --fail-on <error|warning|silent|none>   exit 1 at this level or above (default error)
 --no-silent                   hide silent changes
 --ignore <dir>                skip a directory (repeatable)
@@ -58,6 +58,8 @@ Findings show up as annotations on the lines of the pull request.
 ```
 
 Silence a line with `// rollup5-check-ignore` or `// rollup5-check-ignore <rule-id>` on it or on the line above.
+
+For [GitHub code scanning](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support), run `npx github:jesusborobia3/rollup5-check . --format sarif --fail-on none > rollup5.sarif` from the repository root and upload the resulting file with `github/codeql-action/upload-sarif`. The `--fail-on none` option lets a workflow reach its upload step even when the scan finds issues.
 
 ## Plugin index
 
