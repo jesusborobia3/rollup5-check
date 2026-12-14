@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T21:12:08.152Z",
+ "generated": "2026-12-14T22:27:47.801Z",
  "rules": {
   "rollupVersion": "5.0.0-7",
   "rollupCommit": "38d16ec1f681d2eac431ed76dcddb9364b01c54b"
@@ -14,7 +14,7 @@
  "plugins": [
   {
    "name": "@rollup/plugin-commonjs",
-   "version": "29.1.1",
+   "version": "29.1.2",
    "repository": "https://github.com/rollup/plugins",
    "peerRollup": "^2.68.0||^3.0.0||^4.0.0||^5.0.0",
    "peerAdmits5": true,
@@ -33,7 +33,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 34355661
+   "weeklyDownloads": 34640189
   },
   {
    "name": "@rollup/plugin-node-resolve",
@@ -55,7 +55,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 27337402
+   "weeklyDownloads": 27899011
   },
   {
    "name": "@rollup/plugin-replace",
@@ -74,7 +74,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 20976261
+   "weeklyDownloads": 21447926
   },
   {
    "name": "@rollup/plugin-babel",
@@ -93,7 +93,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 15820117
+   "weeklyDownloads": 15993936
   },
   {
    "name": "@rollup/plugin-terser",
@@ -112,7 +112,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 15012137
+   "weeklyDownloads": 15149640
   },
   {
    "name": "rollup-plugin-visualizer",
@@ -133,7 +133,7 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 12744626
+   "weeklyDownloads": 12833745
   },
   {
    "name": "@rollup/plugin-json",
@@ -152,26 +152,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 12590574
-  },
-  {
-   "name": "@rollup/plugin-alias",
-   "version": "6.1.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^4.0.0||^5.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=20.19.0",
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 7447009
+   "weeklyDownloads": 12511072
   },
   {
    "name": "@rollup/plugin-inject",
@@ -192,7 +173,26 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 7398855
+   "weeklyDownloads": 7446164
+  },
+  {
+   "name": "@rollup/plugin-alias",
+   "version": "6.1.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=20.19.0",
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 7374588
   },
   {
    "name": "@rollup/plugin-typescript",
@@ -213,7 +213,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 4551574
+   "weeklyDownloads": 4632474
   },
   {
    "name": "rollup-plugin-dts",
@@ -273,11 +273,11 @@
     }
    ],
    "status": "check",
-   "weeklyDownloads": 3131582
+   "weeklyDownloads": 3172122
   },
   {
    "name": "@sentry/rollup-plugin",
-   "version": "11.26.0",
+   "version": "11.27.0",
    "repository": "https://github.com/getsentry/sentry-javascript",
    "peerRollup": ">=3.2.0",
    "peerAdmits5": true,
@@ -292,7 +292,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 2615170
+   "weeklyDownloads": 2660610
   },
   {
    "name": "rollup-plugin-typescript2",
@@ -314,7 +314,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 2237525
+   "weeklyDownloads": 2258608
   },
   {
    "name": "rollup-plugin-node-polyfills",
@@ -333,7 +333,7 @@
    "rules": {},
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 2220560
+   "weeklyDownloads": 2217440
   },
   {
    "name": "@rollup/plugin-virtual",
@@ -352,7 +352,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 2142407
+   "weeklyDownloads": 2053420
   },
   {
    "name": "@rollup/plugin-image",
@@ -373,7 +373,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 1942714
+   "weeklyDownloads": 1968273
   },
   {
    "name": "@rollup/plugin-yaml",
@@ -392,26 +392,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 1724386
-  },
-  {
-   "name": "@optimize-lodash/rollup-plugin",
-   "version": "6.0.0",
-   "repository": "https://github.com/kyle-johnson/rollup-plugin-optimize-lodash-imports",
-   "peerRollup": ">= 4.x",
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">= 18",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 1626027
+   "weeklyDownloads": 1711811
   },
   {
    "name": "rollup-plugin-copy",
@@ -430,17 +411,17 @@
    "rules": {},
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 1532112
+   "weeklyDownloads": 1595400
   },
   {
-   "name": "@rollup/plugin-esm-shim",
-   "version": "0.2.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^2.0.0||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
+   "name": "@optimize-lodash/rollup-plugin",
+   "version": "6.0.0",
+   "repository": "https://github.com/kyle-johnson/rollup-plugin-optimize-lodash-imports",
+   "peerRollup": ">= 4.x",
+   "peerAdmits5": null,
    "peerBlocks": false,
-   "enginesNode": ">=14.0.0",
-   "scannedFiles": 8,
+   "enginesNode": ">= 18",
+   "scannedFiles": 3,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -448,8 +429,8 @@
    },
    "rules": {},
    "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 1427203
+   "status": "no-peer",
+   "weeklyDownloads": 1593987
   },
   {
    "name": "@inlang/paraglide-js",
@@ -471,7 +452,7 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 1413577
+   "weeklyDownloads": 1465817
   },
   {
    "name": "@aklinker1/rollup-plugin-visualizer",
@@ -492,7 +473,26 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 1296210
+   "weeklyDownloads": 1345770
+  },
+  {
+   "name": "@rollup/plugin-esm-shim",
+   "version": "0.2.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^2.0.0||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=14.0.0",
+   "scannedFiles": 8,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 1332765
   },
   {
    "name": "vite-bundle-analyzer",
@@ -513,7 +513,7 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 978525
+   "weeklyDownloads": 950399
   },
   {
    "name": "@svgr/rollup",
@@ -542,7 +542,7 @@
     }
    ],
    "status": "check",
-   "weeklyDownloads": 856838
+   "weeklyDownloads": 920778
   },
   {
    "name": "rollup-plugin-peer-deps-external",
@@ -561,7 +561,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 729444
+   "weeklyDownloads": 758941
   },
   {
    "name": "rollup-plugin-sourcemaps",
@@ -582,7 +582,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 638406
+   "weeklyDownloads": 656771
   },
   {
    "name": "@crxjs/vite-plugin",
@@ -604,7 +604,7 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 590758
+   "weeklyDownloads": 635045
   },
   {
    "name": "rollup-plugin-license",
@@ -625,26 +625,7 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 537185
-  },
-  {
-   "name": "@rollup/plugin-dynamic-import-vars",
-   "version": "2.2.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=14.0.0",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 536466
+   "weeklyDownloads": 526345
   },
   {
    "name": "@unocss/rollup",
@@ -666,17 +647,17 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 522296
+   "weeklyDownloads": 521465
   },
   {
-   "name": "rollup-plugin-webpack-stats",
-   "version": "4.0.3",
-   "repository": "https://github.com/relative-ci/rollup-plugin-webpack-stats",
-   "peerRollup": "^3.0.0 || ^4.0.0",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": ">=22",
-   "scannedFiles": 19,
+   "name": "@rollup/plugin-dynamic-import-vars",
+   "version": "2.2.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=14.0.0",
+   "scannedFiles": 3,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -684,8 +665,8 @@
    },
    "rules": {},
    "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 460884
+   "status": "ready",
+   "weeklyDownloads": 486988
   },
   {
    "name": "@rollup/plugin-url",
@@ -706,7 +687,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 455659
+   "weeklyDownloads": 486851
   },
   {
    "name": "rollup-plugin-polyfill-node",
@@ -725,7 +706,26 @@
    "rules": {},
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 451708
+   "weeklyDownloads": 453873
+  },
+  {
+   "name": "rollup-plugin-webpack-stats",
+   "version": "4.0.3",
+   "repository": "https://github.com/relative-ci/rollup-plugin-webpack-stats",
+   "peerRollup": "^3.0.0 || ^4.0.0",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": ">=22",
+   "scannedFiles": 19,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 451205
   },
   {
    "name": "rollup-plugin-stats",
@@ -744,7 +744,7 @@
    "rules": {},
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 447600
+   "weeklyDownloads": 421420
   },
   {
    "name": "rollup-plugin-bundle-stats",
@@ -766,26 +766,7 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 388503
-  },
-  {
-   "name": "rollup-plugin-import-trace",
-   "version": "1.0.1",
-   "repository": "https://github.com/privatenumber/rollup-plugin-import-trace",
-   "peerRollup": "^3.0.0 || ^4.0.0",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": ">=20.20.0",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 361735
+   "weeklyDownloads": 375486
   },
   {
    "name": "sonda",
@@ -807,7 +788,26 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 343560
+   "weeklyDownloads": 346942
+  },
+  {
+   "name": "rollup-plugin-import-trace",
+   "version": "1.0.1",
+   "repository": "https://github.com/privatenumber/rollup-plugin-import-trace",
+   "peerRollup": "^3.0.0 || ^4.0.0",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": ">=20.20.0",
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 328211
   },
   {
    "name": "@rollup/plugin-swc",
@@ -826,7 +826,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 322067
+   "weeklyDownloads": 312000
   },
   {
    "name": "rollup-plugin-node-externals",
@@ -847,7 +847,7 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 317812
+   "weeklyDownloads": 298396
   },
   {
    "name": "@rollup/plugin-graphql",
@@ -866,7 +866,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 270679
+   "weeklyDownloads": 261704
   },
   {
    "name": "rollup-plugin-gzip",
@@ -887,26 +887,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 239498
-  },
-  {
-   "name": "rollup-plugin-delete",
-   "version": "3.0.2",
-   "repository": "https://github.com/vladshcherbin/rollup-plugin-delete",
-   "peerRollup": "*",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=18",
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 201922
+   "weeklyDownloads": 244939
   },
   {
    "name": "rollup-plugin-node-builtins",
@@ -925,7 +906,45 @@
    "rules": {},
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 201682
+   "weeklyDownloads": 204191
+  },
+  {
+   "name": "rollup-plugin-delete",
+   "version": "3.0.2",
+   "repository": "https://github.com/vladshcherbin/rollup-plugin-delete",
+   "peerRollup": "*",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=18",
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 200823
+  },
+  {
+   "name": "rollup-plugin-bundle-size",
+   "version": "1.0.3",
+   "repository": "https://github.com/vimeo/rollup-plugin-bundle-size",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 1,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 181906
   },
   {
    "name": "rollup-plugin-external-globals",
@@ -946,7 +965,7 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 175734
+   "weeklyDownloads": 174752
   },
   {
    "name": "rollup-plugin-preserve-directives",
@@ -1016,17 +1035,17 @@
     }
    ],
    "status": "check",
-   "weeklyDownloads": 161765
+   "weeklyDownloads": 150408
   },
   {
-   "name": "unplugin-typegpu",
-   "version": "0.12.9",
-   "repository": "https://github.com/software-mansion/TypeGPU",
-   "peerRollup": null,
-   "peerAdmits5": null,
+   "name": "@formatjs/unplugin",
+   "version": "2.1.0",
+   "repository": "https://github.com/formatjs/formatjs",
+   "peerRollup": ">=3",
+   "peerAdmits5": true,
    "peerBlocks": false,
    "enginesNode": null,
-   "scannedFiles": 80,
+   "scannedFiles": 16,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -1034,46 +1053,8 @@
    },
    "rules": {},
    "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 144934
-  },
-  {
-   "name": "rollup-plugin-bundle-size",
-   "version": "1.0.3",
-   "repository": "https://github.com/vimeo/rollup-plugin-bundle-size",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 1,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 141296
-  },
-  {
-   "name": "rollup-plugin-livereload",
-   "version": "2.0.5",
-   "repository": "https://github.com/thgh/rollup-plugin-livereload",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">=8.3",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 136811
+   "status": "ready",
+   "weeklyDownloads": 142422
   },
   {
    "name": "@rollup/plugin-strip",
@@ -1092,28 +1073,7 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 127981
-  },
-  {
-   "name": "rollup-plugin-copy-assets",
-   "version": "2.0.3",
-   "repository": "https://github.com/bengsfort/rollup-plugin-copy-assets",
-   "peerRollup": ">=1.1.2",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 127384
+   "weeklyDownloads": 137339
   },
   {
    "name": "@rollup/plugin-wasm",
@@ -1134,78 +1094,57 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 125959
+   "weeklyDownloads": 135851
   },
   {
-   "name": "@formatjs/unplugin",
-   "version": "2.0.0",
-   "repository": "https://github.com/formatjs/formatjs",
-   "peerRollup": ">=3",
+   "name": "unplugin-typegpu",
+   "version": "0.12.9",
+   "repository": "https://github.com/software-mansion/TypeGPU",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 80,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 132247
+  },
+  {
+   "name": "rollup-plugin-copy-assets",
+   "version": "2.0.3",
+   "repository": "https://github.com/bengsfort/rollup-plugin-copy-assets",
+   "peerRollup": ">=1.1.2",
    "peerAdmits5": true,
    "peerBlocks": false,
    "enginesNode": null,
-   "scannedFiles": 16,
+   "scannedFiles": 3,
    "counts": {
     "error": 0,
     "warning": 0,
-    "silent": 0
+    "silent": 2
    },
-   "rules": {},
+   "rules": {
+    "plugin-node-fs": 2
+   },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 120671
+   "weeklyDownloads": 123314
   },
   {
-   "name": "rollup-plugin-serve",
-   "version": "3.0.0",
-   "repository": "https://github.com/thgh/rollup-plugin-serve",
+   "name": "rollup-plugin-livereload",
+   "version": "2.0.5",
+   "repository": "https://github.com/thgh/rollup-plugin-livereload",
    "peerRollup": null,
    "peerAdmits5": null,
    "peerBlocks": false,
-   "enginesNode": null,
+   "enginesNode": ">=8.3",
    "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 118135
-  },
-  {
-   "name": "rollup-plugin-import-css",
-   "version": "4.2.1",
-   "repository": "https://github.com/jleeson/rollup-plugin-import-css",
-   "peerRollup": "^2.x.x || ^3.x.x || ^4.x.x",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": ">=16",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 102108
-  },
-  {
-   "name": "rollup-plugin-uglify",
-   "version": "6.0.4",
-   "repository": "https://github.com/TrySound/rollup-plugin-uglify",
-   "peerRollup": ">=0.66.0 <2",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": null,
-   "scannedFiles": 2,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -1213,29 +1152,8 @@
    },
    "rules": {},
    "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 96892
-  },
-  {
-   "name": "rollup-plugin-brotli",
-   "version": "3.1.0",
-   "repository": "https://github.com/keithamus/rollup-plugin-brotli",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">=11.7.0",
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 95787
+   "weeklyDownloads": 106467
   },
   {
    "name": "rollup-plugin-sourcemaps2",
@@ -1256,17 +1174,17 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 92761
+   "weeklyDownloads": 103584
   },
   {
-   "name": "rollup-plugin-sbom",
-   "version": "5.0.4",
-   "repository": "https://github.com/janbiasi/rollup-plugin-sbom",
-   "peerRollup": "^4",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": ">=22.9.0",
-   "scannedFiles": 4,
+   "name": "rollup-plugin-brotli",
+   "version": "3.1.0",
+   "repository": "https://github.com/keithamus/rollup-plugin-brotli",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": ">=11.7.0",
+   "scannedFiles": 2,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -1276,8 +1194,8 @@
     "plugin-node-fs": 2
    },
    "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 89213
+   "status": "no-peer",
+   "weeklyDownloads": 102901
   },
   {
    "name": "rollup-plugin-scss",
@@ -1296,7 +1214,108 @@
    "rules": {},
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 87346
+   "weeklyDownloads": 97954
+  },
+  {
+   "name": "rollup-plugin-uglify",
+   "version": "6.0.4",
+   "repository": "https://github.com/TrySound/rollup-plugin-uglify",
+   "peerRollup": ">=0.66.0 <2",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": null,
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 94989
+  },
+  {
+   "name": "rollup-plugin-includepaths",
+   "version": "0.2.4",
+   "repository": "https://github.com/dot-build/rollup-plugin-includepaths",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 2
+   },
+   "rules": {
+    "plugin-node-fs": 2
+   },
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 89624
+  },
+  {
+   "name": "rollup-plugin-serve",
+   "version": "3.0.2",
+   "repository": "https://github.com/thgh/rollup-plugin-serve",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 2
+   },
+   "rules": {
+    "plugin-node-fs": 2
+   },
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 87428
+  },
+  {
+   "name": "@rollup/plugin-sucrase",
+   "version": "5.2.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^2.53.1||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=14.0.0",
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 2
+   },
+   "rules": {
+    "plugin-node-fs": 2
+   },
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 86709
+  },
+  {
+   "name": "rollup-plugin-cleanup",
+   "version": "3.2.1",
+   "repository": "https://github.com/aMarCruz/rollup-plugin-cleanup",
+   "peerRollup": ">=2.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": "^10.14.2 || >=12.0.0",
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 84846
   },
   {
    "name": "rollup-plugin-node-globals",
@@ -1317,7 +1336,28 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 83452
+   "weeklyDownloads": 81420
+  },
+  {
+   "name": "rollup-plugin-sbom",
+   "version": "5.0.4",
+   "repository": "https://github.com/janbiasi/rollup-plugin-sbom",
+   "peerRollup": "^4",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": ">=22.9.0",
+   "scannedFiles": 4,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 2
+   },
+   "rules": {
+    "plugin-node-fs": 2
+   },
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 80820
   },
   {
    "name": "@import-meta-env/unplugin",
@@ -1339,26 +1379,7 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 82661
-  },
-  {
-   "name": "rollup-plugin-cleanup",
-   "version": "3.2.1",
-   "repository": "https://github.com/aMarCruz/rollup-plugin-cleanup",
-   "peerRollup": ">=2.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": "^10.14.2 || >=12.0.0",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 80636
+   "weeklyDownloads": 76762
   },
   {
    "name": "rollup-plugin-esbuild-minify",
@@ -1377,26 +1398,28 @@
    "rules": {},
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 76022
+   "weeklyDownloads": 76713
   },
   {
-   "name": "@rollup/plugin-html",
-   "version": "2.1.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^1.21.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=14.0.0",
+   "name": "rollup-plugin-import-css",
+   "version": "4.2.1",
+   "repository": "https://github.com/jleeson/rollup-plugin-import-css",
+   "peerRollup": "^2.x.x || ^3.x.x || ^4.x.x",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": ">=16",
    "scannedFiles": 3,
    "counts": {
     "error": 0,
     "warning": 0,
-    "silent": 0
+    "silent": 2
    },
-   "rules": {},
+   "rules": {
+    "plugin-node-fs": 2
+   },
    "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 74777
+   "status": "peer-only",
+   "weeklyDownloads": 75370
   },
   {
    "name": "rollup-plugin-filesize",
@@ -1417,129 +1440,7 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 71551
-  },
-  {
-   "name": "@rollup/plugin-sucrase",
-   "version": "5.2.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^2.53.1||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=14.0.0",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 68693
-  },
-  {
-   "name": "rollup-plugin-includepaths",
-   "version": "0.2.4",
-   "repository": "https://github.com/dot-build/rollup-plugin-includepaths",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 64372
-  },
-  {
-   "name": "rollup-plugin-styles",
-   "version": "4.0.0",
-   "repository": "https://github.com/Anidetrix/rollup-plugin-styles",
-   "peerRollup": "^2.63.0",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": "^12.20.0 || ^14.13.1 || >=16.0.0",
-   "scannedFiles": 9,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "id-suffix-match": 2
-   },
-   "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 63782
-  },
-  {
-   "name": "rollup-plugin-sass",
-   "version": "1.16.0-rc.1",
-   "repository": "https://github.com/elycruz/rollup-plugin-sass",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">=10",
-   "scannedFiles": 14,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 1
-   },
-   "rules": {
-    "plugin-node-fs": 1
-   },
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 61673
-  },
-  {
-   "name": "rollup-plugin-string",
-   "version": "3.0.0",
-   "repository": "https://github.com/TrySound/rollup-plugin-string",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 1,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 61066
-  },
-  {
-   "name": "rollup-plugin-hypothetical",
-   "version": "2.1.1",
-   "repository": "https://github.com/Permutatrix/rollup-plugin-hypothetical",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">=0.12",
-   "scannedFiles": 1,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 59041
+   "weeklyDownloads": 73507
   },
   {
    "name": "rollup-plugin-inject-process-env",
@@ -1560,7 +1461,125 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 58998
+   "weeklyDownloads": 67525
+  },
+  {
+   "name": "@rollup/plugin-html",
+   "version": "2.1.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^1.21.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=14.0.0",
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 67176
+  },
+  {
+   "name": "rollup-plugin-string",
+   "version": "3.0.0",
+   "repository": "https://github.com/TrySound/rollup-plugin-string",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 1,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 66530
+  },
+  {
+   "name": "rollup-plugin-sass",
+   "version": "1.16.0-rc.1",
+   "repository": "https://github.com/elycruz/rollup-plugin-sass",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": ">=10",
+   "scannedFiles": 14,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 1
+   },
+   "rules": {
+    "plugin-node-fs": 1
+   },
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 64139
+  },
+  {
+   "name": "rollup-plugin-styles",
+   "version": "4.0.0",
+   "repository": "https://github.com/Anidetrix/rollup-plugin-styles",
+   "peerRollup": "^2.63.0",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": "^12.20.0 || ^14.13.1 || >=16.0.0",
+   "scannedFiles": 9,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 2
+   },
+   "rules": {
+    "id-suffix-match": 2
+   },
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 63283
+  },
+  {
+   "name": "rollup-plugin-ignore",
+   "version": "1.0.10",
+   "repository": "https://github.com/proteriax/rollup-plugin-ignore",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 60555
+  },
+  {
+   "name": "@rollup/plugin-multi-entry",
+   "version": "7.2.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=14.0.0",
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 58185
   },
   {
    "name": "rollup-plugin-obfuscator",
@@ -1579,7 +1598,7 @@
    "rules": {},
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 56969
+   "weeklyDownloads": 57412
   },
   {
    "name": "rollup-plugin-styler",
@@ -1600,104 +1619,7 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 54252
-  },
-  {
-   "name": "rollup-plugin-istanbul",
-   "version": "6.0.0",
-   "repository": "https://github.com/artberri/rollup-plugin-istanbul",
-   "peerRollup": "^3.0.0 || ^4.0.0",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": ">=18",
-   "scannedFiles": 5,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 3
-   },
-   "rules": {
-    "combined-sourcemap": 3
-   },
-   "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 53802
-  },
-  {
-   "name": "rollup-plugin-ignore",
-   "version": "1.0.10",
-   "repository": "https://github.com/proteriax/rollup-plugin-ignore",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 51782
-  },
-  {
-   "name": "@rollup/plugin-multi-entry",
-   "version": "7.2.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=14.0.0",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 50746
-  },
-  {
-   "name": "rollup-plugin-rename-node-modules",
-   "version": "1.3.1",
-   "repository": "https://github.com/Lazyuki/rollup-plugin-rename-node-modules",
-   "peerRollup": "^2.28.2",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": null,
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 49283
-  },
-  {
-   "name": "rollup-plugin-css-only",
-   "version": "4.5.5",
-   "repository": "https://github.com/thgh/rollup-plugin-css-only",
-   "peerRollup": "<5",
-   "peerAdmits5": false,
-   "peerBlocks": true,
-   "enginesNode": ">=14",
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "peer-only",
-   "weeklyDownloads": 48809
+   "weeklyDownloads": 50077
   },
   {
    "name": "@rollup/plugin-eslint",
@@ -1716,38 +1638,17 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 48561
+   "weeklyDownloads": 49602
   },
   {
-   "name": "@magidoc/rollup-plugin-gql-schema",
-   "version": "9.0.1",
-   "repository": "https://github.com/magidoc-org/magidoc",
+   "name": "rollup-plugin-hypothetical",
+   "version": "2.1.1",
+   "repository": "https://github.com/Permutatrix/rollup-plugin-hypothetical",
    "peerRollup": null,
    "peerAdmits5": null,
    "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 14,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 42384
-  },
-  {
-   "name": "rollup-plugin-generate-package-json",
-   "version": "3.2.0",
-   "repository": "https://github.com/vladshcherbin/rollup-plugin-generate-package-json",
-   "peerRollup": ">=1.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": ">=8.3",
-   "scannedFiles": 2,
+   "enginesNode": ">=0.12",
+   "scannedFiles": 1,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -1755,17 +1656,17 @@
    },
    "rules": {},
    "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 41607
+   "status": "no-peer",
+   "weeklyDownloads": 49514
   },
   {
-   "name": "rollup-plugin-prettier",
-   "version": "4.2.0",
-   "repository": "https://github.com/mjeanroy/rollup-plugin-prettier",
-   "peerRollup": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0",
+   "name": "rollup-plugin-css-only",
+   "version": "4.5.5",
+   "repository": "https://github.com/thgh/rollup-plugin-css-only",
+   "peerRollup": "<5",
    "peerAdmits5": false,
    "peerBlocks": true,
-   "enginesNode": ">=6.0.0",
+   "enginesNode": ">=14",
    "scannedFiles": 2,
    "counts": {
     "error": 0,
@@ -1775,7 +1676,45 @@
    "rules": {},
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 39100
+   "weeklyDownloads": 48443
+  },
+  {
+   "name": "rollup-plugin-rename-node-modules",
+   "version": "1.3.1",
+   "repository": "https://github.com/Lazyuki/rollup-plugin-rename-node-modules",
+   "peerRollup": "^2.28.2",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": null,
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 46062
+  },
+  {
+   "name": "@rollup/plugin-run",
+   "version": "3.2.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^2.0.0||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": ">=14.0.0",
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 44984
   },
   {
    "name": "@web/rollup-plugin-html",
@@ -1796,16 +1735,16 @@
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 36984
+   "weeklyDownloads": 41883
   },
   {
-   "name": "rollup-plugin-jsx-remove-attributes",
-   "version": "3.1.2",
-   "repository": "https://github.com/jacobbogers/rollup-plugin-jsx-remove-attributes",
-   "peerRollup": null,
-   "peerAdmits5": null,
+   "name": "rollup-plugin-generate-package-json",
+   "version": "3.2.0",
+   "repository": "https://github.com/vladshcherbin/rollup-plugin-generate-package-json",
+   "peerRollup": ">=1.0.0",
+   "peerAdmits5": true,
    "peerBlocks": false,
-   "enginesNode": ">=v20.8.0",
+   "enginesNode": ">=8.3",
    "scannedFiles": 2,
    "counts": {
     "error": 0,
@@ -1814,8 +1753,8 @@
    },
    "rules": {},
    "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 35955
+   "status": "ready",
+   "weeklyDownloads": 38204
   },
   {
    "name": "rollup-plugin-web-worker-loader",
@@ -1836,17 +1775,17 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 33903
+   "weeklyDownloads": 36475
   },
   {
-   "name": "@rollup/plugin-run",
-   "version": "3.2.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^2.0.0||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
+   "name": "rollup-plugin-jsx-remove-attributes",
+   "version": "3.1.2",
+   "repository": "https://github.com/jacobbogers/rollup-plugin-jsx-remove-attributes",
+   "peerRollup": null,
+   "peerAdmits5": null,
    "peerBlocks": false,
-   "enginesNode": ">=14.0.0",
-   "scannedFiles": 3,
+   "enginesNode": ">=v20.8.0",
+   "scannedFiles": 2,
    "counts": {
     "error": 0,
     "warning": 0,
@@ -1854,88 +1793,48 @@
    },
    "rules": {},
    "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 33835
+   "status": "no-peer",
+   "weeklyDownloads": 35349
   },
   {
-   "name": "rollup-plugin-strip-banner",
-   "version": "3.1.0",
-   "repository": "https://github.com/mjeanroy/rollup-plugin-strip-banner",
+   "name": "rollup-plugin-prettier",
+   "version": "4.2.0",
+   "repository": "https://github.com/mjeanroy/rollup-plugin-prettier",
    "peerRollup": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0",
    "peerAdmits5": false,
    "peerBlocks": true,
-   "enginesNode": ">=10.0.0",
+   "enginesNode": ">=6.0.0",
    "scannedFiles": 2,
    "counts": {
     "error": 0,
     "warning": 0,
-    "silent": 1
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 33787
+  },
+  {
+   "name": "rollup-plugin-istanbul",
+   "version": "6.0.0",
+   "repository": "https://github.com/artberri/rollup-plugin-istanbul",
+   "peerRollup": "^3.0.0 || ^4.0.0",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": ">=18",
+   "scannedFiles": 5,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 3
    },
    "rules": {
-    "id-suffix-match": 1
+    "combined-sourcemap": 3
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 32406
-  },
-  {
-   "name": "rollup-plugin-multi-input",
-   "version": "1.9.0",
-   "repository": "https://github.com/alfredosalzillo/rollup-plugin-multi-input",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">=16",
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 2
-   },
-   "rules": {
-    "plugin-node-fs": 2
-   },
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 32358
-  },
-  {
-   "name": "rollup-plugin-es3",
-   "version": "1.1.0",
-   "repository": "https://github.com/futurist/rollup-plugin-es3",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 2,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 29931
-  },
-  {
-   "name": "@rollup/plugin-dsv",
-   "version": "4.1.0",
-   "repository": "https://github.com/rollup/plugins",
-   "peerRollup": "^2.78.0||^3.0.0||^4.0.0||^5.0.0",
-   "peerAdmits5": true,
-   "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 3,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "ready",
-   "weeklyDownloads": 29433
+   "weeklyDownloads": 31090
   },
   {
    "name": "@ampproject/rollup-plugin-closure-compiler",
@@ -1956,7 +1855,7 @@
    },
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 27071
+   "weeklyDownloads": 30145
   },
   {
    "name": "@rollup/plugin-buble",
@@ -1975,66 +1874,28 @@
    "rules": {},
    "findings": [],
    "status": "ready",
-   "weeklyDownloads": 27037
+   "weeklyDownloads": 29918
   },
   {
-   "name": "rollup-plugin-typescript-paths",
-   "version": "1.5.0",
-   "repository": "https://github.com/simonhaenisch/rollup-plugin-typescript-paths",
+   "name": "rollup-plugin-multi-input",
+   "version": "1.9.0",
+   "repository": "https://github.com/alfredosalzillo/rollup-plugin-multi-input",
    "peerRollup": null,
    "peerAdmits5": null,
    "peerBlocks": false,
-   "enginesNode": null,
-   "scannedFiles": 2,
+   "enginesNode": ">=16",
+   "scannedFiles": 3,
    "counts": {
     "error": 0,
     "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 26382
-  },
-  {
-   "name": "rollup-plugin-cleaner",
-   "version": "2.1.0",
-   "repository": "https://github.com/saf33r/rollup-plugin-cleaner",
-   "peerRollup": "> 1.0",
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">= 14.14",
-   "scannedFiles": 1,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 1
+    "silent": 2
    },
    "rules": {
-    "plugin-node-fs": 1
+    "plugin-node-fs": 2
    },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 25578
-  },
-  {
-   "name": "@web/rollup-plugin-polyfills-loader",
-   "version": "3.0.1",
-   "repository": "https://github.com/modernweb-dev/web",
-   "peerRollup": null,
-   "peerAdmits5": null,
-   "peerBlocks": false,
-   "enginesNode": ">=22.0.0",
-   "scannedFiles": 15,
-   "counts": {
-    "error": 0,
-    "warning": 0,
-    "silent": 0
-   },
-   "rules": {},
-   "findings": [],
-   "status": "no-peer",
-   "weeklyDownloads": 24932
+   "weeklyDownloads": 29905
   },
   {
    "name": "rollup-plugin-minify-html-literals",
@@ -2053,11 +1914,129 @@
    "rules": {},
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 24381
+   "weeklyDownloads": 29075
+  },
+  {
+   "name": "rollup-plugin-es3",
+   "version": "1.1.0",
+   "repository": "https://github.com/futurist/rollup-plugin-es3",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 28810
+  },
+  {
+   "name": "@web/rollup-plugin-polyfills-loader",
+   "version": "3.0.1",
+   "repository": "https://github.com/modernweb-dev/web",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": ">=22.0.0",
+   "scannedFiles": 15,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 28377
+  },
+  {
+   "name": "rollup-plugin-strip-banner",
+   "version": "3.1.0",
+   "repository": "https://github.com/mjeanroy/rollup-plugin-strip-banner",
+   "peerRollup": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0",
+   "peerAdmits5": false,
+   "peerBlocks": true,
+   "enginesNode": ">=10.0.0",
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 1
+   },
+   "rules": {
+    "id-suffix-match": 1
+   },
+   "findings": [],
+   "status": "peer-only",
+   "weeklyDownloads": 28329
+  },
+  {
+   "name": "rollup-plugin-typescript-paths",
+   "version": "1.5.0",
+   "repository": "https://github.com/simonhaenisch/rollup-plugin-typescript-paths",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 2,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 27740
+  },
+  {
+   "name": "@rollup/plugin-dsv",
+   "version": "4.1.0",
+   "repository": "https://github.com/rollup/plugins",
+   "peerRollup": "^2.78.0||^3.0.0||^4.0.0||^5.0.0",
+   "peerAdmits5": true,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 3,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "ready",
+   "weeklyDownloads": 24656
+  },
+  {
+   "name": "@magidoc/rollup-plugin-gql-schema",
+   "version": "9.0.1",
+   "repository": "https://github.com/magidoc-org/magidoc",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": null,
+   "scannedFiles": 14,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 2
+   },
+   "rules": {
+    "plugin-node-fs": 2
+   },
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 24428
   },
   {
    "name": "@ember-intl/vite",
-   "version": "2.3.1",
+   "version": "2.3.2",
    "repository": "https://github.com/ember-intl/ember-intl",
    "peerRollup": null,
    "peerAdmits5": null,
@@ -2072,7 +2051,26 @@
    "rules": {},
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 23922
+   "weeklyDownloads": 23328
+  },
+  {
+   "name": "rollup-plugin-purge-icons",
+   "version": "0.10.0",
+   "repository": "https://github.com/antfu/purge-icons",
+   "peerRollup": null,
+   "peerAdmits5": null,
+   "peerBlocks": false,
+   "enginesNode": ">= 12",
+   "scannedFiles": 4,
+   "counts": {
+    "error": 0,
+    "warning": 0,
+    "silent": 0
+   },
+   "rules": {},
+   "findings": [],
+   "status": "no-peer",
+   "weeklyDownloads": 22693
   },
   {
    "name": "rollup-plugin-corejs",
@@ -2093,26 +2091,28 @@
    },
    "findings": [],
    "status": "peer-only",
-   "weeklyDownloads": 23139
+   "weeklyDownloads": 22676
   },
   {
-   "name": "rollup-plugin-purge-icons",
-   "version": "0.10.0",
-   "repository": "https://github.com/antfu/purge-icons",
-   "peerRollup": null,
+   "name": "rollup-plugin-cleaner",
+   "version": "2.1.0",
+   "repository": "https://github.com/saf33r/rollup-plugin-cleaner",
+   "peerRollup": "> 1.0",
    "peerAdmits5": null,
    "peerBlocks": false,
-   "enginesNode": ">= 12",
-   "scannedFiles": 4,
+   "enginesNode": ">= 14.14",
+   "scannedFiles": 1,
    "counts": {
     "error": 0,
     "warning": 0,
-    "silent": 0
+    "silent": 1
    },
-   "rules": {},
+   "rules": {
+    "plugin-node-fs": 1
+   },
    "findings": [],
    "status": "no-peer",
-   "weeklyDownloads": 23059
+   "weeklyDownloads": 22473
   }
  ],
  "skipped": []
