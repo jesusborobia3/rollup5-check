@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "date": "2026-12-15T16:19:14.383Z",
+  "name": "rollup-plugin-smart-asset",
+  "from": null,
+  "to": "ready",
+  "version": "2.1.2",
+  "kind": "added"
+ }
+]

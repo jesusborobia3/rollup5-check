@@ -1,5 +1,5 @@
 {
- "sha256": "4de8c572ed35f622ad88707bf22be8d686507cf15c8d06c24d851f9290f29458",
+ "sha256": "3eb01e0d3b305e38c6ee4ab0eb149b90663ed8a96c0c7f9d79822517a72f9862",
  "headings": [
   "BREAKING CHANGES",
   "General Changes",
@@ -23,6 +23,6 @@
   "Bug Fixes",
   "Pull Requests"
  ],
- "bytes": 21660,
- "checked": "2026-12-10"
+ "bytes": 22101,
+ "checked": "2026-12-15"
 }

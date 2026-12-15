@@ -1,6 +1,6 @@
 # rollup5-check
 
-Rollup 5 is in beta (`rollup@5.0.0-7` on npm, 10 Dec 2026) and its changelog lists about 40 breaking changes. Many of them hit the plugin interface, and some give no error at all: module ids now carry import attributes, `moduleInfo.ast` is lazy, the function form of `manualChunks` stops pulling in dependencies, sourcemaps get bigger.
+Rollup 5 is in beta (`rollup@5.0.0-9` on npm, 11 Dec 2026) and its changelog lists about 40 breaking changes. Many of them hit the plugin interface, and some give no error at all: module ids now carry import attributes, `moduleInfo.ast` is lazy, the function form of `manualChunks` stops pulling in dependencies, sourcemaps get bigger.
 
 `rollup5-check` reads your plugin or your `rollup.config.*` and points at each line that is affected, with the Rollup PR behind the change. It is a static check: it does not run your build and it does not need Rollup installed.
 
@@ -20,7 +20,7 @@ dist/rollup-plugin-dts.mjs
 
 ## What it checks
 
-Every rule comes from the 5.0.0 section of the [Rollup CHANGELOG on the `rollup-5` branch](https://github.com/rollup/rollup/blob/38d16ec1f681d2eac431ed76dcddb9364b01c54b/CHANGELOG.md) (commit `38d16ec`, published as `5.0.0-7`). The rules live in [`src/rules.js`](src/rules.js), one per change.
+Every rule comes from the 5.0.0 section of the [Rollup CHANGELOG on the `rollup-5` branch](https://github.com/rollup/rollup/blob/b7fda446155f74917edf0c44f2d063926a40193b/CHANGELOG.md) (commit `b7fda44`, published as `5.0.0-9`). The rules live in [`src/rules.js`](src/rules.js), one per change.
 
 Three levels:
 

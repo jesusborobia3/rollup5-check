@@ -1,6 +1,6 @@
 'use strict';
 // Rules derived from the 5.0.0 section of Rollup's CHANGELOG on the rollup-5 branch
-// (rollup/rollup@38d16ec, published as rollup@5.0.0-7 on npm).
+// (rollup/rollup@b7fda44, published as rollup@5.0.0-9 on npm).
 // severity:
 //   error   - Rollup 5 throws, or the code no longer type-checks / does what it says
 //   warning - deprecated, or very likely affected: check it
@@ -10,8 +10,8 @@
 //   config  - rollup.config.* files (and any file that calls rollup({...}) directly)
 //   any     - both
 
-const ROLLUP_COMMIT = '38d16ec1f681d2eac431ed76dcddb9364b01c54b';
-const ROLLUP_VERSION = '5.0.0-7';
+const ROLLUP_COMMIT = 'b7fda446155f74917edf0c44f2d063926a40193b';
+const ROLLUP_VERSION = '5.0.0-9';
 const CHANGELOG_URL = `https://github.com/rollup/rollup/blob/${ROLLUP_COMMIT}/CHANGELOG.md`;
 const PR_URL = 'https://github.com/rollup/rollup/pull/';
 
@@ -59,6 +59,13 @@ const rules = [
     re: /\breturn\s*\{[^;]*?\battributes\s*[:,}]/g,
     message: () => 'Returning attributes from the load or transform hook is deprecated and now emits a warning (fine in resolveId).',
     fix: () => 'drop attributes from load/transform results',
+  },
+  {
+    id: 'filter-virtual-id', severity: 'silent', section: S.identity, scope: 'plugin', pr: 6736,
+    // An id filter that names a virtual module on purpose. Excluding \0 ids is now redundant but harmless.
+    re: /\bfilter\s*:\s*\{[^;}]*?\bid\s*:(?:(?!\bexclude\b)[^;}])*?\\(?:0(?!\d)|x00|u0000|u\{0+\})/g,
+    message: () => 'Hook id filters no longer match virtual modules (ids with a \\0 character), so this hook is never called for them (silent).',
+    fix: () => 'drop the id filter and check the id in the handler',
   },
   {
     id: 'hook-ssr-option', severity: 'silent', section: S.hooks, scope: 'plugin', pr: 6266,

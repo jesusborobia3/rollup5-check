@@ -183,7 +183,7 @@ test('CLI: exit codes and formats', () => {
   assert.strictEqual(run([path.join(FIX, 'clean-plugin'), '--fail-on', 'silent']).code, 0);
   const j = JSON.parse(run([old, '--format', 'json', '--fail-on', 'none']).out);
   assert.ok(j.summary.error > 0 && j.summary.silent > 0);
-  assert.strictEqual(j.rollup, '5.0.0-7');
+  assert.strictEqual(j.rollup, '5.0.0-9');
   const g = run([old, '--format', 'github', '--fail-on', 'none']).out;
   assert.match(g, /^::error file=index\.js,line=\d+,col=\d+,title=Rollup 5%3A /m);
   assert.match(g, /^::notice file=/m);
@@ -253,4 +253,15 @@ test('cache-json ignores a plugin\'s own cache object (paraglide-js false positi
   assert.deepEqual(scanText(own, 'index.js').filter((f) => f.rule === 'cache-json'), []);
   const rollupCache = "import { rollup } from 'rollup';\nconst bundle = await rollup({ input: 'a.js' });\nconst cache = bundle.cache;\nfs.writeFileSync('c.json', JSON.stringify(cache));";
   assert.equal(scanText(rollupCache, 'build.js').filter((f) => f.rule === 'cache-json').length, 1);
+});
+
+test('filter-virtual-id: id filters that name a \0 module never match in Rollup 5', () => {
+  const hit = (src) => scanText(src, 'plugin.js').filter((f) => f.rule === 'filter-virtual-id').length;
+  const wrap = (filter) => `export default () => ({ name: 'x', load: { filter: ${filter}, handler(id) { if (id === '\\0x') return ''; } } }); // rollup`;
+  assert.strictEqual(hit(wrap('{ id: /^\\0virtual:/ }')), 1);
+  assert.strictEqual(hit(wrap("{ id: { include: ['\\0polyfill'] } }")), 1);
+  assert.strictEqual(hit(wrap("{ id: exactRegex('\\x00polyfill') }")), 1);
+  // A \0 only in the handler, or only excluded, is fine.
+  assert.strictEqual(hit(wrap('{ id: /\\.css$/ }')), 0);
+  assert.strictEqual(hit(wrap('{ id: { include: /\\.js$/, exclude: /\\0/ } }')), 0);
 });
