@@ -183,7 +183,7 @@ test('CLI: exit codes and formats', () => {
   assert.strictEqual(run([path.join(FIX, 'clean-plugin'), '--fail-on', 'silent']).code, 0);
   const j = JSON.parse(run([old, '--format', 'json', '--fail-on', 'none']).out);
   assert.ok(j.summary.error > 0 && j.summary.silent > 0);
-  assert.strictEqual(j.rollup, '5.0.0-9');
+  assert.strictEqual(j.rollup, '5.0.1');
   const g = run([old, '--format', 'github', '--fail-on', 'none']).out;
   assert.match(g, /^::error file=index\.js,line=\d+,col=\d+,title=Rollup 5%3A /m);
   assert.match(g, /^::notice file=/m);
@@ -264,4 +264,12 @@ test('filter-virtual-id: id filters that name a \0 module never match in Rollup 
   // A \0 only in the handler, or only excluded, is fine.
   assert.strictEqual(hit(wrap('{ id: /\\.css$/ }')), 0);
   assert.strictEqual(hit(wrap('{ id: { include: /\\.js$/, exclude: /\\0/ } }')), 0);
+});
+
+test("phase-in-node: 'phase' in node is always true in Rollup 5", () => {
+  const hit = (src) => scanText(`import { walk } from 'estree-walker';\nexport default () => ({ name: 'x', transform(code) { const node = this.parse(code); ${src} } });`, 'plugin.js').filter((f) => f.rule === 'phase-in-node').length;
+  assert.strictEqual(hit("if ('phase' in node) return null;"), 1);
+  assert.strictEqual(hit("if (Object.hasOwn(node, 'phase')) return null;"), 1);
+  assert.strictEqual(hit("if (Object.prototype.hasOwnProperty.call(node, 'phase')) return null;"), 1);
+  assert.strictEqual(hit("if (node.phase === 'defer') return null;"), 0);
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Watches the 5.0.0 section of CHANGELOG.md on rollup's rollup-5 branch.
+// Watches the 5.0.0 section of CHANGELOG.md on rollup's master branch.
 // Compares it with data/changelog.json; prints a Markdown report and exits 3 if it changed
 // (weekly.yml then opens an issue so the rules get reviewed). --update rewrites the snapshot.
 const fs = require('fs');
@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { UA, section5, headings } = require('./lib');
 
-const URL_ = 'https://raw.githubusercontent.com/rollup/rollup/rollup-5/CHANGELOG.md';
+const URL_ = 'https://raw.githubusercontent.com/rollup/rollup/master/CHANGELOG.md';
 const SNAP = path.join(__dirname, '..', 'data', 'changelog.json');
 
 function snapshot(text) {
@@ -23,8 +23,8 @@ function diff(prev, cur) {
 }
 
 function report(d) {
-  const lines = ['The 5.0.0 section of Rollup\'s CHANGELOG (rollup-5 branch) changed since the rules were last reviewed.', '',
-    `Source: ${URL_.replace('raw.githubusercontent.com', 'github.com').replace('/rollup-5/', '/blob/rollup-5/')}`, ''];
+  const lines = ['The 5.0.0 section of Rollup\'s CHANGELOG (master branch) changed since the rules were last reviewed.', '',
+    `Source: ${URL_.replace('raw.githubusercontent.com', 'github.com').replace('/master/', '/blob/master/')}`, ''];
   if (d.added.length) lines.push('New headings:', ...d.added.map((h) => `- ${h}`), '');
   if (d.removed.length) lines.push('Removed headings:', ...d.removed.map((h) => `- ${h}`), '');
   if (!d.added.length && !d.removed.length) lines.push('Same headings; the text under them changed.', '');

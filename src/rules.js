@@ -1,6 +1,6 @@
 'use strict';
-// Rules derived from the 5.0.0 section of Rollup's CHANGELOG on the rollup-5 branch
-// (rollup/rollup@b7fda44, published as rollup@5.0.0-9 on npm).
+// Rules derived from the 5.0.0 section of Rollup's CHANGELOG at the v5.0.1 tag
+// (rollup/rollup@6b890fe, the latest release on npm on 2026-12-17).
 // severity:
 //   error   - Rollup 5 throws, or the code no longer type-checks / does what it says
 //   warning - deprecated, or very likely affected: check it
@@ -10,8 +10,8 @@
 //   config  - rollup.config.* files (and any file that calls rollup({...}) directly)
 //   any     - both
 
-const ROLLUP_COMMIT = 'b7fda446155f74917edf0c44f2d063926a40193b';
-const ROLLUP_VERSION = '5.0.0-9';
+const ROLLUP_COMMIT = '6b890fe9b08c8a1baa37e992a51a6e113f0b16b1';
+const ROLLUP_VERSION = '5.0.1';
 const CHANGELOG_URL = `https://github.com/rollup/rollup/blob/${ROLLUP_COMMIT}/CHANGELOG.md`;
 const PR_URL = 'https://github.com/rollup/rollup/pull/';
 
@@ -221,6 +221,12 @@ const rules = [
     re: /\.cooked\s*(?:===|!==)\s*null\b/g,
     message: () => 'TemplateElement value.cooked is now undefined, not null, when there is no cooked value (silent).',
     fix: () => 'compare with == null',
+  },
+  {
+    id: 'phase-in-node', severity: 'silent', section: S.astTypes, scope: 'plugin', pr: 5730,
+    re: /['"]phase['"]\s+in\s+[A-Za-z_$]|\bhasOwn(?:Property(?:\s*\.\s*call)?)?\s*\(\s*(?:[\w$.]+\s*,\s*)?['"]phase['"]\s*\)/g,
+    message: () => 'phase is now always present on import declarations and dynamic imports, with the value undefined when there is none, so this check is always true (silent).',
+    fix: () => 'compare node.phase with undefined',
   },
   {
     id: 'ast-copy', severity: 'error', section: S.lazy, scope: 'plugin', pr: 6640,

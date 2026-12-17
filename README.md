@@ -1,6 +1,6 @@
 # rollup5-check
 
-Rollup 5 is in beta (`rollup@5.0.0-9` on npm, 11 Dec 2026) and its changelog lists about 40 breaking changes. Many of them hit the plugin interface, and some give no error at all: module ids now carry import attributes, `moduleInfo.ast` is lazy, the function form of `manualChunks` stops pulling in dependencies, sourcemaps get bigger.
+Rollup 5 came out on 17 Dec 2026 (`npm install rollup` now gives you 5.0.1) and its changelog lists about 40 breaking changes. Many of them hit the plugin interface, and some give no error at all: module ids now carry import attributes, `moduleInfo.ast` is lazy, the function form of `manualChunks` stops pulling in dependencies, sourcemaps get bigger.
 
 `rollup5-check` reads your plugin or your `rollup.config.*` and points at each line that is affected, with the Rollup PR behind the change. It is a static check: it does not run your build and it does not need Rollup installed.
 
@@ -20,7 +20,7 @@ dist/rollup-plugin-dts.mjs
 
 ## What it checks
 
-Every rule comes from the 5.0.0 section of the [Rollup CHANGELOG on the `rollup-5` branch](https://github.com/rollup/rollup/blob/b7fda446155f74917edf0c44f2d063926a40193b/CHANGELOG.md) (commit `b7fda44`, published as `5.0.0-9`). The rules live in [`src/rules.js`](src/rules.js), one per change.
+Every rule comes from the 5.0.0 section of the [Rollup CHANGELOG](https://github.com/rollup/rollup/blob/v5.0.1/CHANGELOG.md) (checked at `v5.0.1`), and they were compared with the official [migration guide](https://rollupjs.org/migration/). The rules live in [`src/rules.js`](src/rules.js), one per change.
 
 Three levels:
 
@@ -93,7 +93,7 @@ node index/events.js old.json data/index.json   # append status changes to data/
 
 - It uses regular expressions, not a parser. Matching on `id` and `.ast` can give false positives; that is why those rules are `silent` or `warning`, not `error`.
 - `return { attributes }` and `return { ast }` are reported inside `load` and `transform` hooks and in uniquely named, file-scope functions called directly by those hooks. The scan follows one call level within the same file.
-- The rules follow the beta. When a new beta changes the changelog, the rules are updated and the commit is noted in `src/rules.js`.
+- The rules follow the 5.0.0 entry of the changelog. If it changes, the rules are reviewed and the commit is noted in `src/rules.js`.
 - Directory scans visit `vite.config.*` files with supported JavaScript or TypeScript extensions, but the filename alone does not enable the Rollup config rules. In a [Vite 7](https://v7.vite.dev/config/build-options.html#build-rollupoptions) config that uses `defineConfig` and an `output` block under `build.rollupOptions`, findings about `manualChunks` and output naming can help flag Rollup migration issues. [Vite 8 uses Rolldown](https://vite.dev/guide/migration.html), whose options and plugin behavior are outside this check's scope.
 
 ## Tests
