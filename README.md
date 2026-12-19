@@ -31,7 +31,7 @@ Three levels:
 It also reads `package.json` and CI:
 
 - `peerDependencies.rollup` that does not admit 5 (npm 7+ fails with ERESOLVE),
-- `@rollup/plugin-babel` 7.0.0 to 7.2.1 with `babelHelpers: 'bundled'`, the default: the build passes on Rollup 5, but when Babel needs a helper the bundle imports a module that does not exist (seen on 5.0.1, 5.0.4 and 5.1.0),
+- `@rollup/plugin-babel` 7.0.0 to 7.2.1 with `babelHelpers: 'bundled'`, the default: the build passes on Rollup 5, but when Babel needs a helper the bundle imports a module that does not exist (seen on 5.0.1, 5.0.4 and 5.1.0; [details](docs/plugin-babel.md)),
 - `engines.node`, `.nvmrc` and `node-version` in workflows below 22.22.0, the minimum for Rollup 5.
 
 ## GitHub Action
