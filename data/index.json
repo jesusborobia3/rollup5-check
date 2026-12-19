@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T18:56:09.448Z",
+ "generated": "2026-12-19T19:00:51.792Z",
  "rules": {
   "rollupVersion": "5.0.1",
   "rollupCommit": "6b890fe9b08c8a1baa37e992a51a6e113f0b16b1"
@@ -2469,7 +2469,7 @@
    "weeklyDownloads": 24429,
    "probe": {
     "result": "differs",
-    "why": "main.js:1: function cov_2ldoruwez5(){var path=\"<dir>/main.js\";var hash=\"f404cb6fb0f5a97dd7c6ffd2ec48a → function cov_2nnmpcq5gk(){var path=\"<dir>/main.js\";var hash=\"d4ac0f90615a036d9049127ad9f8b",
+    "why": "main.js:1: function cov_1ao9lyqedj(){var path=\"<dir>/main.js\";var hash=\"36dd4ae51910a57ef61c68430eb83 → function cov_940alzheh(){var path=\"<dir>/main.js\";var hash=\"359ea350e9f86b251c6778a00e6df4",
     "rollup5": "5.1.0"
    }
   },
