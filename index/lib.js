@@ -24,11 +24,11 @@ function topByDownloads(pkgs, downloads, n) {
 //   ready      - peer range admits 5 and no error/warning findings
 //   peer-only  - code looks fine but the peer range blocks the install
 //   check      - warnings (deprecations, likely affected code)
-//   breaks     - at least one error finding
+//   breaks     - at least one error finding, or the test build fails on Rollup 5 and not on 4
 //   no-peer    - no peerDependencies.rollup and nothing found
 function status(entry) {
   const c = entry.counts || {};
-  if (c.error > 0) return 'breaks';
+  if (c.error > 0 || (entry.probe && entry.probe.result === 'fails')) return 'breaks';
   if (c.warning > 0) return 'check';
   if (entry.peerAdmits5 === true) return 'ready';
   if (entry.peerBlocks) return 'peer-only';

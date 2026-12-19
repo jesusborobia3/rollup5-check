@@ -1,5 +1,49 @@
 [
  {
+  "date": "2026-12-19T18:56:09.448Z",
+  "name": "@rollup/plugin-babel",
+  "from": "ready",
+  "to": "breaks",
+  "version": "7.2.1",
+  "prevVersion": "7.2.1",
+  "kind": "status"
+ },
+ {
+  "date": "2026-12-19T18:56:09.448Z",
+  "name": "rollup-plugin-license",
+  "from": "peer-only",
+  "to": "ready",
+  "version": "3.8.0",
+  "prevVersion": "3.7.2",
+  "kind": "status"
+ },
+ {
+  "date": "2026-12-19T18:56:09.448Z",
+  "name": "rollup-plugin-prettier",
+  "from": "peer-only",
+  "to": "ready",
+  "version": "4.3.0",
+  "prevVersion": "4.2.0",
+  "kind": "status"
+ },
+ {
+  "date": "2026-12-19T18:56:09.448Z",
+  "name": "rollup-plugin-strip-banner",
+  "from": "peer-only",
+  "to": "ready",
+  "version": "3.2.0",
+  "prevVersion": "3.1.0",
+  "kind": "status"
+ },
+ {
+  "date": "2026-12-19T18:56:09.448Z",
+  "name": "@visulima/rollup-plugin-css",
+  "from": null,
+  "to": "ready",
+  "version": "3.0.6",
+  "kind": "added"
+ },
+ {
   "date": "2026-12-15T16:19:14.383Z",
   "name": "rollup-plugin-smart-asset",
   "from": null,

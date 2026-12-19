@@ -4,23 +4,72 @@ on:
     - cron: '17 5 * * 1'
   workflow_dispatch:
 permissions:
-  contents: write
-  issues: write
+  contents: read
 jobs:
-  index:
+  scan:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: npm test
-      - name: Rebuild the plugin index
+      - run: node index/build.js --top 100
+      - uses: actions/upload-artifact@v4
+        with:
+          name: index
+          path: data/index.json
+  # Installs and runs the plugins: read-only token, and its result is checked by index/merge.js.
+  probe:
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: index
+          path: data
+      - run: node probe/probe.js --out "$RUNNER_TEMP/probe.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: ${{ runner.temp }}/probe.json
+  index:
+    needs: [scan, probe]
+    if: always() && needs.scan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cp data/index.json "$RUNNER_TEMP/old.json"
+      - uses: actions/download-artifact@v4
+        with:
+          name: index
+          path: data
+      - uses: actions/download-artifact@v4
+        if: needs.probe.result == 'success'
+        with:
+          name: probe
+          path: ${{ runner.temp }}/probe
+      - name: Merge the test builds and record what changed
         run: |
-          cp data/index.json /tmp/index.old.json
-          node index/build.js --top 100
-          node index/events.js /tmp/index.old.json data/index.json
+          node index/merge.js "$RUNNER_TEMP/probe/probe.json" --old "$RUNNER_TEMP/old.json"
+          node index/events.js "$RUNNER_TEMP/old.json" data/index.json
       - name: Check the Rollup 5 CHANGELOG
         id: cl
         run: |

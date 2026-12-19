@@ -119,6 +119,32 @@ function checkBuildNode(root) {
   return out;
 }
 
+// @rollup/plugin-babel serves its helpers from a virtual module, through a hook filter on that id.
+// Since rollup/rollup#6736 filters do not match ids with \0, so the helpers import is left in the bundle.
+// Seen with every 7.x release up to 7.2.1 on Rollup 5.0.1, 5.0.4 and 5.1.0; 6.1.0 has no filter and works.
+const BABEL_BAD = [[7, 0, 0], [7, 2, 1]];
+
+function checkBabel(root, pkg, text) {
+  const name = '@rollup/plugin-babel';
+  const range = { ...pkg.peerDependencies, ...pkg.devDependencies, ...pkg.dependencies }[name];
+  if (!range) return [];
+  let installed = null;
+  try { installed = JSON.parse(fs.readFileSync(path.join(root, 'node_modules', name, 'package.json'), 'utf8')).version; } catch { /* not installed */ }
+  const v = installed ? parseVersion(installed) : minVersion(range);
+  if (!v || cmp(v, BABEL_BAD[0]) < 0 || cmp(v, BABEL_BAD[1]) > 0) return [];
+  // "bundled" is the default. Only another explicit value in the config rules it out.
+  const configs = fs.readdirSync(root).filter((n) => /^rollup\.config\./.test(n)).map((n) => fs.readFileSync(path.join(root, n), 'utf8')).join('\n');
+  if (/babelHelpers['"]?\s*:\s*['"](?:runtime|inline|external)['"]/.test(configs) && !/babelHelpers['"]?\s*:\s*['"]bundled['"]/.test(configs)) return [];
+  return [{
+    file: 'package.json', line: findLine(text, /"@rollup\/plugin-babel"\s*:/), column: 1,
+    rule: 'babel-bundled-helpers', severity: 'warning',
+    message: `${name} ${v.join('.')} with babelHelpers: 'bundled' (the default) builds without an error on Rollup 5, but if Babel needs a helper the bundle imports a module that does not exist and crashes when it runs.`,
+    fix: "a release newer than 7.2.1 if it fixes this, babelHelpers: 'runtime', or version 6.1.0; then run the bundle",
+    url: `${CHANGELOG_URL}#${S.identity}`, pr: `${PR_URL}6736`,
+    source: `"${name}": "${range}"`,
+  }];
+}
+
 function checkPackage(root) {
   const file = fs.statSync(root).isDirectory() ? path.join(root, 'package.json') : null;
   if (!file || !fs.existsSync(file)) return [];
@@ -148,6 +174,7 @@ function checkPackage(root) {
         '">=22.22.0" when you move the dependency to Rollup 5', `"node": "${engine}"`));
     }
   }
+  findings.push(...checkBabel(root, pkg, text));
   if (usesRollup) findings.push(...checkBuildNode(root));
   return findings;
 }

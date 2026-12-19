@@ -1,6 +1,6 @@
 # rollup5-check
 
-Rollup 5 came out on 17 Dec 2026 (`npm install rollup` now gives you 5.0.1) and its changelog lists about 40 breaking changes. Many of them hit the plugin interface, and some give no error at all: module ids now carry import attributes, `moduleInfo.ast` is lazy, the function form of `manualChunks` stops pulling in dependencies, sourcemaps get bigger.
+Rollup 5 came out on 17 Dec 2026 (`npm install rollup` now gives you 5.x) and its changelog lists about 40 breaking changes. Many of them hit the plugin interface, and some give no error at all: module ids now carry import attributes, `moduleInfo.ast` is lazy, the function form of `manualChunks` stops pulling in dependencies, sourcemaps get bigger.
 
 `rollup5-check` reads your plugin or your `rollup.config.*` and points at each line that is affected, with the Rollup PR behind the change. It is a static check: it does not run your build and it does not need Rollup installed.
 
@@ -31,6 +31,7 @@ Three levels:
 It also reads `package.json` and CI:
 
 - `peerDependencies.rollup` that does not admit 5 (npm 7+ fails with ERESOLVE),
+- `@rollup/plugin-babel` 7.0.0 to 7.2.1 with `babelHelpers: 'bundled'`, the default: the build passes on Rollup 5, but when Babel needs a helper the bundle imports a module that does not exist (seen on 5.0.1, 5.0.4 and 5.1.0),
 - `engines.node`, `.nvmrc` and `node-version` in workflows below 22.22.0, the minimum for Rollup 5.
 
 ## GitHub Action
@@ -70,13 +71,15 @@ For [GitHub code scanning](https://docs.github.com/en/code-security/reference/co
 | `ready` | the peer range admits Rollup 5 and nothing at error or warning level was found |
 | `peer-only` | the code looks fine, but the peer range stops at 4, so npm refuses the install with Rollup 5 |
 | `check` | warnings, e.g. an `ast` returned from `transform` |
-| `breaks` | at least one error-level finding |
+| `breaks` | at least one error-level finding, or the test build fails on Rollup 5 and not on 4 |
 | `no-peer` | no peer range on rollup and nothing found |
 
-First run (2026-12-10, rules from `5.0.0-7`): 38 ready, 26 peer-only, 3 check, 33 no-peer, 0 breaks. All 26 official `@rollup/*` plugins already admit `^5.0.0`. The 26 peer-only plugins add up to 9.5 % of the weekly downloads of the 100 (rollup-plugin-visualizer alone has 12.7 M).
+On 2026-12-19: 41 ready, 23 peer-only, 3 check, 32 no-peer and 1 breaks. The one that breaks is `@rollup/plugin-babel` 7.2.1, which the scan alone had as ready. The 23 peer-only plugins add up to 8.9 % of the weekly downloads of the 100. Of the 80 that could be built on both versions (5.1.0 for Rollup 5), 78 gave the same output; the other difference is the hash that `rollup-plugin-istanbul` writes in the bundle.
 
 ```sh
 node index/build.js --top 100       # rebuild data/index.json
+node probe/probe.js                 # build a small project per plugin on Rollup 4 and 5 (Node 24)
+node index/merge.js data/probe.json # put the results in data/index.json
 node index/changelog.js             # exit 3 + a Markdown report if the 5.0.0 CHANGELOG entry changed
 ```
 
@@ -88,6 +91,10 @@ node index/events.js old.json data/index.json   # append status changes to data/
 ```
 
 `weekly.yml` does all of this every Monday and opens an issue labelled `changelog` when Rollup's 5.0.0 entry changes, so the rules get reviewed.
+
+### The test builds
+
+`probe/probe.js` installs each plugin with Rollup 4 and again with Rollup 5, builds the same small project ([`probe/cases.js`](probe/cases.js)), compares the files and runs the bundle where that makes sense. Plugins without a case of their own are called with no options, which shows little more than that they load. It runs third-party code: use a machine or container without secrets. In `weekly.yml` it has its own job, with a read-only token.
 
 ## Limits
 

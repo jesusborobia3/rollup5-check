@@ -21,10 +21,10 @@ const LABEL = {
   'no-peer': 'No peer range',
 };
 const HELP = {
-  ready: 'peerDependencies.rollup admits 5 and the scan found no error or warning',
+  ready: 'peerDependencies.rollup admits 5, the scan found no error or warning and no test build failed',
   'peer-only': 'the code looks fine, but peerDependencies.rollup does not admit 5, so npm refuses the install (or warns)',
   check: 'the scan found code that Rollup 5 deprecates or very likely changes',
-  breaks: 'the scan found code that throws on Rollup 5',
+  breaks: 'the scan found code that throws on Rollup 5, or a small test build works on Rollup 4 and fails on 5',
   'no-peer': 'no peerDependencies.rollup and nothing found by the scan',
 };
 
@@ -58,7 +58,24 @@ function findingsCell(p) {
   if (silent.length) {
     parts.push(`<li class="silent">silent: ${silent.map(([id, n]) => `${ruleLink(id)} ×${n}`).join(', ')}</li>`);
   }
+  const b = buildNote(p.probe);
+  if (b) parts.unshift(b);
   return parts.length ? `<ul>${parts.join('')}</ul>` : '';
+}
+
+const BUILD = {
+  same: 'same output on Rollup 4 and 5',
+  differs: 'works on both, but the output is not the same',
+  fails: 'works on Rollup 4, fails on 5',
+  untested: 'not built',
+};
+
+function buildNote(b) {
+  if (!b || !BUILD[b.result]) return '';
+  const level = { fails: 'error', differs: 'warning' }[b.result] || 'silent';
+  const how = b.generic && b.result === 'same' ? ' (called with no options)' : '';
+  const warn = b.newWarnings ? `; new warnings: ${b.newWarnings.map(esc).join(', ')}` : '';
+  return `<li class="${level}">test build: ${BUILD[b.result]}${how}${b.why ? `: <code>${esc(b.why)}</code>` : ''}${warn}</li>`;
 }
 
 function row(p) {
@@ -80,6 +97,9 @@ function html(idx, events) {
   const total = plugins.reduce((s, p) => s + (p.weeklyDownloads || 0), 0);
   const peerDl = plugins.filter((p) => p.status === 'peer-only').reduce((s, p) => s + (p.weeklyDownloads || 0), 0);
   const share = total ? (Math.round((1000 * peerDl) / total) / 10) : 0;
+  const tried = plugins.filter((p) => p.probe && p.probe.result !== 'untested');
+  const count = (r) => tried.filter((p) => p.probe.result === r).length;
+  const v5 = (tried.find((p) => p.probe.rollup5) || { probe: {} }).probe.rollup5;
   const order = ['breaks', 'check', 'peer-only', 'ready', 'no-peer'];
   const buttons = ['all', ...order].map((s) => `<button data-f="${s}">${s === 'all' ? 'All' : esc(LABEL[s])} (${s === 'all' ? plugins.length : by[s] || 0})</button>`).join(' ');
   const recent = (events || []).slice(0, 10).map((e) => `<li>${esc(e.date.slice(0, 10))} <a href="#${esc(anchor(e.name))}">${esc(e.name)}</a>: ${esc(e.from ? LABEL[e.from] || e.from : 'new')} → ${esc(LABEL[e.to] || e.to)}</li>`).join('');
@@ -92,7 +112,7 @@ function html(idx, events) {
 <style>
 body{font:15px/1.45 system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;color:#222}
 table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:.4em;vertical-align:top;text-align:left}
-td.n{text-align:right;white-space:nowrap}td ul{margin:0;padding-left:1em}li.warning{color:#8a5a00}li.error{color:#b00}li.silent{color:#666}
+td.n{text-align:right;white-space:nowrap}td ul{margin:0;padding-left:1em}td code{overflow-wrap:anywhere}li.warning{color:#8a5a00}li.error{color:#b00}li.silent{color:#666}
 .st{padding:.1em .4em;border-radius:3px;white-space:nowrap}.ready{background:#d9f2d9}.peer-only{background:#fff1c2}.check{background:#ffe0b3}.breaks{background:#f7c6c6}.no-peer{background:#eee}
 button{margin:.1em;cursor:pointer}button.on{font-weight:bold}tr:target{outline:2px solid #36c}input{padding:.3em;width:16em}code{font-size:90%}
 </style></head><body>
@@ -104,7 +124,9 @@ button{margin:.1em;cursor:pointer}button.on{font-weight:bold}tr:target{outline:2
 <p><b>${by.ready || 0}</b> are ready. <b>${by['peer-only'] || 0}</b> look fine but their peer range stops the install
 (${share}% of the weekly downloads in this table). <b>${by.check || 0}</b> have code to check and <b>${by.breaks || 0}</b> break.
 <b>${by['no-peer'] || 0}</b> declare no peer range.</p>
-<p><small>The scan uses regular expressions, not a parser: a "Ready" plugin can still break, and some findings are false positives.
+${tried.length ? `<p>For <b>${tried.length}</b> of them the same small project was also built with Rollup 4 and with Rollup ${esc(v5 || '5')}:
+${count('same')} give the same output, ${count('differs')} a different one and ${count('fails')} fail only on 5.</p>` : ''}
+<p><small>A test build covers one small project with few options, not everything a plugin does. The scan uses regular expressions, not a parser: a "Ready" plugin can still break, and some findings are false positives.
 Silent findings are changes that give no error but may change the output. Found a wrong row? <a href="${REPO}/issues">Open an issue</a>.
 Check your own plugin or config: <code>npx github:jesusborobia3/rollup5-check .</code> · <a href="feed.xml">RSS of status changes</a> · <a href="index.json">JSON</a></small></p>
 ${recent ? `<h2>Recent changes</h2><ul>${recent}</ul>` : ''}
