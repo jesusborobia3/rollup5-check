@@ -115,6 +115,8 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;pad
 td.n{text-align:right;white-space:nowrap}td ul{margin:0;padding-left:1em}td code{overflow-wrap:anywhere}li.warning{color:#8a5a00}li.error{color:#b00}li.silent{color:#666}
 .st{padding:.1em .4em;border-radius:3px;white-space:nowrap}.ready{background:#d9f2d9}.peer-only{background:#fff1c2}.check{background:#ffe0b3}.breaks{background:#f7c6c6}.no-peer{background:#eee}
 button{margin:.1em;cursor:pointer}button.on{font-weight:bold}tr:target{outline:2px solid #36c}input{padding:.3em;width:16em}code{font-size:90%}
+/* phones: one card per row instead of a table wider than the screen */
+@media (max-width:700px){thead{display:none}table,tbody,tr,td{display:block}tr[hidden]{display:none}tr{border-bottom:1px solid #8886;padding:.6em 0}td,td.n,td.num{border:0;padding:.1em 0;text-align:left;overflow-wrap:anywhere}td:empty{display:none}td:nth-child(5):not(:empty)::before{content:"Findings: ";font-size:85%;opacity:.7}td:nth-child(3):not(:empty)::before{content:"peerDependencies.rollup: ";font-size:85%;opacity:.7}td:nth-child(4):not(:empty)::before{content:"Weekly downloads: ";font-size:85%;opacity:.7}}
 </style></head><body>
 <h1>Rollup 5 plugin check</h1>
 <p>The ${plugins.length} most-downloaded Rollup plugins on npm, checked against Rollup <code>${esc(ROLLUP_VERSION)}</code>
@@ -130,7 +132,7 @@ ${count('same')} give the same output, ${count('differs')} a different one and $
 Silent findings are changes that give no error but may change the output. Found a wrong row? <a href="${REPO}/issues">Open an issue</a>.
 Check your own plugin or config: <code>npx github:jesusborobia3/rollup5-check .</code> · <a href="feed.xml">RSS of status changes</a> · <a href="index.json">JSON</a></small></p>
 ${recent ? `<h2>Recent changes</h2><ul>${recent}</ul>` : ''}
-<p>${buttons} <input id="q" type="search" placeholder="Filter by name"></p>
+<p>${buttons} <input id="q" type="search" placeholder="Filter by name" aria-label="Filter by name"></p>
 <table><thead><tr><th>Plugin</th><th>Status</th><th>peerDependencies.rollup</th><th>Weekly downloads</th><th>Findings</th></tr></thead>
 <tbody>
 ${plugins.map(row).join('\n')}
