@@ -1,5 +1,46 @@
 [
  {
+  "date": "2026-12-28T14:10:09.603Z",
+  "name": "sonda",
+  "from": "no-peer",
+  "to": "check",
+  "version": "0.15.0",
+  "prevVersion": "0.14.0",
+  "kind": "status"
+ },
+ {
+  "date": "2026-12-28T14:10:09.603Z",
+  "name": "rollup-plugin-cleaner",
+  "from": null,
+  "to": "no-peer",
+  "version": "2.1.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-28T14:10:09.603Z",
+  "name": "rollup-plugin-eslint",
+  "from": null,
+  "to": "no-peer",
+  "version": "7.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-28T14:10:09.603Z",
+  "name": "rollup-plugin-no-emit",
+  "from": null,
+  "to": "peer-only",
+  "version": "1.3.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-28T14:10:09.603Z",
+  "name": "rollup-plugin-smart-asset",
+  "from": null,
+  "to": "ready",
+  "version": "2.1.2",
+  "kind": "added"
+ },
+ {
   "date": "2026-12-19T18:56:09.448Z",
   "name": "@rollup/plugin-babel",
   "from": "ready",
